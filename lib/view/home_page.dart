@@ -35,11 +35,20 @@ class _ToDoListHomePageState extends State<ToDoListHomePage> {
       body: ValueListenableBuilder(
         valueListenable: box.listenable(),
         builder: (context, box, _) {
-          return GridView.count(
+          var categories = box.values.toList();
+          categories.sort((a, b) => b.priority.compareTo(a.priority));
+          return GridView.builder(
+            itemCount: categories.length,
             padding: const EdgeInsets.all(8.0),
-            crossAxisCount: 2,
-            children: box.values.map((c) {
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+            ),
+            itemBuilder: (context, index) {
+              var c = categories[index];
               return GestureDetector(
+                //dice a flutter di usare una chiave per identificare univocamente ogni widget nella lista,
+                //in questo modo quando si aggiorna la lista flutter sa quale widget aggiornare e non deve ricostruire tutta la lista
+                key: ValueKey(c.id),
                 onTap: () {
                   Navigator.pushNamed(context, '/category', arguments: c);
                 },
@@ -84,7 +93,7 @@ class _ToDoListHomePageState extends State<ToDoListHomePage> {
                   },
                 ),
               );
-            }).toList(),
+            },
           );
         },
       ),

@@ -67,6 +67,7 @@ class _CategoryPageState extends State<CategoryPage> {
                   itemBuilder: (context, index) {
                     final task = tasks[index];
                     return GestureDetector(
+                      key: ValueKey(task.id),
                       onLongPress: () {
                         showDialog(
                           context: context,
@@ -117,7 +118,7 @@ class _CategoryPageState extends State<CategoryPage> {
           Card(
             margin: const EdgeInsets.all(8.0),
             child: Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(12.0),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
