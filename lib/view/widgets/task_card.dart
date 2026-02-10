@@ -49,6 +49,7 @@ class _TaskCardState extends State<TaskCard> {
                       fontFamily: Strings.appFont,
                       fontWeight: FontWeight.bold,
                     ),
+                    overflow: TextOverflow.fade,
                   ),
                 ),
                 PrioritySlider(
@@ -57,14 +58,17 @@ class _TaskCardState extends State<TaskCard> {
                 ),
               ],
             ),
-            Switch(
-              value: isCompleted,
-              onChanged: (value) {
-                setState(() {
-                  isCompleted = value;
-                });
-                widget.onStatusChanged(value);
-              },
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Switch(
+                value: isCompleted,
+                onChanged: (value) {
+                  setState(() {
+                    isCompleted = value;
+                  });
+                  widget.onStatusChanged(value);
+                },
+              ),
             ),
           ],
         ),

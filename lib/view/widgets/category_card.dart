@@ -28,7 +28,7 @@ class CategoryCard extends StatelessWidget {
               child: Text(
                 category.name,
                 style: const TextStyle(
-                  fontSize: 18,
+                  fontSize: 25,
                   fontFamily: Strings.appFont,
                   fontWeight: FontWeight.bold,
                 ),
@@ -36,7 +36,11 @@ class CategoryCard extends StatelessWidget {
             ),
             Text(
               category.description,
-              style: const TextStyle(fontSize: 14, fontFamily: Strings.appFont),
+              style: const TextStyle(
+                fontSize: 14,
+                fontFamily: Strings.appFont,
+                color: Color(0xFF9E9E9E),
+              ),
               overflow: TextOverflow.ellipsis,
               maxLines: 3,
             ),

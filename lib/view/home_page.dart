@@ -78,19 +78,22 @@ class _ToDoListHomePageState extends State<ToDoListHomePage> {
                     ),
                   );
                 },
-                child: CategoryCard(
-                  category: c,
-                  onSliderValueChanged: (newPriority) {
-                    Categoryds().updateCategory(
-                      Category(
-                        id: c.id,
-                        name: c.name,
-                        priority: newPriority,
-                        description: c.description,
-                        isCompleted: c.isCompleted,
-                      ),
-                    );
-                  },
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 3.0, bottom: 8.0),
+                  child: CategoryCard(
+                    category: c,
+                    onSliderValueChanged: (newPriority) {
+                      Categoryds().updateCategory(
+                        Category(
+                          id: c.id,
+                          name: c.name,
+                          priority: newPriority,
+                          description: c.description,
+                          isCompleted: c.isCompleted,
+                        ),
+                      );
+                    },
+                  ),
                 ),
               );
             },

@@ -17,6 +17,7 @@ class _CategoryPageState extends State<CategoryPage> {
   TaskFilter _selectedFilter = TaskFilter.all;
   var box = Hive.box<Task>('task_box');
   final _nameController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -126,6 +127,7 @@ class _CategoryPageState extends State<CategoryPage> {
                   //serve a far combaciare il form con il pulsante e la row
                   Expanded(
                     child: Form(
+                      key: _formKey,
                       child: TextFormField(
                         controller: _nameController,
                         decoration: const InputDecoration(
@@ -136,6 +138,8 @@ class _CategoryPageState extends State<CategoryPage> {
                         validator: (value) {
                           if ((value == null || value.trim().isEmpty)) {
                             return 'Per favore inserisci un nome';
+                          } else if (value.toString().length > 25) {
+                            return 'Il nome deve essere inferiore a 25 caratteri';
                           }
                           return null;
                         },
@@ -145,17 +149,25 @@ class _CategoryPageState extends State<CategoryPage> {
                   ElevatedButton(
                     onPressed: () {
                       //chiude la tastiera
-                      FocusScope.of(context).unfocus();
-                      Taskds().updateTask(
-                        Task(
-                          id: DateTime.now().millisecondsSinceEpoch.toString(),
-                          name: _nameController.text,
-                          categoryId: category.id,
-                          priority: 1,
-                          isCompleted: false,
-                        ),
-                      );
-                      _nameController.clear();
+                      if (_formKey.currentState!.validate()) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Task creata con successo'),
+                          ),
+                        );
+                        FocusScope.of(context).unfocus();
+                        Taskds().updateTask(
+                          Task(
+                            id: DateTime.now().millisecondsSinceEpoch
+                                .toString(),
+                            name: _nameController.text,
+                            categoryId: category.id,
+                            priority: 1,
+                            isCompleted: false,
+                          ),
+                        );
+                        _nameController.clear();
+                      }
                     },
                     child: const Text('Aggiungi'),
                   ),
