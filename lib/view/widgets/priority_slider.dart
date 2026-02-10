@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:syncfusion_flutter_sliders/sliders.dart';
+import 'package:syncfusion_flutter_core/theme.dart';
 
 class PrioritySlider extends StatefulWidget {
   const PrioritySlider({
@@ -25,26 +27,39 @@ class _PrioritySliderState extends State<PrioritySlider> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Slider(
-          value: _currentValue,
-          min: 1,
-          max: 5,
-          divisions: 4,
-          label: _currentValue.round().toString(),
-          activeColor: Colors.greenAccent[700],
-          thumbColor: Colors.lightBlue[600],
-          onChanged: (double newValue) {
-            setState(() {
-              _currentValue = newValue;
-            });
-          },
-          onChangeEnd: (double newValue) {
-            widget.onChange(newValue.round());
-          },
+    return SfSliderTheme(
+      data: SfSliderThemeData(
+        activeTrackColor: Colors.blue[200],
+        inactiveTrackColor: Colors.cyan[100],
+
+        thumbStrokeColor: Colors.white,
+        thumbStrokeWidth: 1,
+        overlayColor: Colors.lightGreen[50],
+      ),
+      child: SfSlider(
+        value: _currentValue,
+        min: 1.0,
+        max: 5.0,
+        interval: 2,
+        showTicks: true,
+        minorTicksPerInterval: 1,
+        enableTooltip: true,
+        tooltipShape: SfPaddleTooltipShape(),
+        stepSize: 1.0,
+        thumbIcon: Icon(
+          Icons.arrow_right_rounded,
+          color: Colors.white,
+          size: 20.0,
         ),
-      ],
+        onChanged: (dynamic newValue) {
+          setState(() {
+            _currentValue = newValue;
+          });
+        },
+        onChangeEnd: (dynamic newValue) {
+          widget.onChange(newValue.round());
+        },
+      ),
     );
   }
 }
