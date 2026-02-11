@@ -16,6 +16,9 @@ class CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      //taglia il contenuto sui bordi della card
+      clipBehavior: Clip.antiAlias,
+      color: Colors.white,
       margin: const EdgeInsets.all(8.0),
       child: Padding(
         padding: const EdgeInsets.all(10.0),
